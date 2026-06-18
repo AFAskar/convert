@@ -35,11 +35,6 @@ class SpeechToTextHandler implements FormatHandler {
     outputFormat: FileFormat,
   ): Promise<FileData[]> {
     const outputFiles: FileData[] = [];
-    console.log(
-      "Starting speech-to-text conversion for",
-      inputFiles.length,
-      "files",
-    );
 
     for (const inputFile of inputFiles) {
       const transcript = await new Promise<string>((resolve, reject) => {
@@ -93,20 +88,15 @@ class SpeechToTextHandler implements FormatHandler {
 
           audio.play().catch((err) => {
             fail(
-              new Error(`Audio playback failed: ${err?.message ?? String(err)}`),
+              new Error(
+                `Audio playback failed: ${err?.message ?? String(err)}`,
+              ),
             );
           });
           recognition.start(audioTrack);
-          console.log(
-            "Speech recognition started for file:",
-            inputFile.name,
-            "at",
-            new Date().toISOString(),
-          );
         });
 
         audio.addEventListener("ended", () => {
-          console.log("Audio ended for file:", inputFile.name);
           if (!resolved) {
             recognition.stop();
           }
@@ -117,56 +107,29 @@ class SpeechToTextHandler implements FormatHandler {
 
           for (let i = event.resultIndex; i < event.results.length; i++) {
             transcript += event.results[i][0].transcript + " ";
-            console.log(
-              `Received transcript chunk for file: ${inputFile.name} - "${event.results[i][0].transcript}" (confidence: ${event.results[i][0].confidence}) at ${new Date().toISOString()}`,
-            );
           }
-          console.log(
-            "Final transcript for file:",
-            inputFile.name,
-            "is:",
-            transcript.trim(),
-          );
+
           finish(transcript.trim());
         };
 
         recognition.onnomatch = () => {
-          console.log("No speech match for file:", inputFile.name);
           finish("");
         };
 
-        recognition.onspeechend = () => {
-          recognition.stop();
-          console.log(
-            "Speech recognition stopped for file:",
-            inputFile.name,
-            "at",
-            new Date().toISOString(),
-          );
-        };
+        recognition.onspeechend = () => {};
 
         recognition.onend = () => {
-          console.log(
-            "Speech recognition ended for file:",
-            inputFile.name,
-          );
           if (!resolved) {
             finish("");
           }
         };
 
         recognition.onerror = (event) => {
-          fail(
-            new Error(`Speech recognition error: ${event.error}`),
-          );
+          fail(new Error(`Speech recognition error: ${event.error}`));
         };
 
         setTimeout(() => {
           if (!resolved) {
-            console.log(
-              "Timeout waiting for speech recognition on file:",
-              inputFile.name,
-            );
             finish("");
           }
         }, 60000);
