@@ -74,6 +74,7 @@ import cssHandler from "./css.ts";
 import TypstHandler from "./typst.ts";
 import mcModpackHandler from "./mcModpack.ts";
 import azw3Handler from "./azw3.ts";
+import SpeechToTextHandler from "./SpeechToText.ts";
 
 const handlers: FormatHandler[] = [];
 try { handlers.push(new svgTraceHandler()) } catch (_) { };
@@ -81,6 +82,7 @@ try { handlers.push(new canvasToBlobHandler()) } catch (_) { };
 try { handlers.push(new meydaHandler()) } catch (_) { };
 try { handlers.push(new htmlEmbedHandler()) } catch (_) { };
 try { handlers.push(new FFmpegHandler()) } catch (_) { };
+try { handlers.push(new SpeechToTextHandler()) } catch (_) { };
 try { handlers.push(new pdftoimgHandler()) } catch (_) { };
 try { handlers.push(new ImageMagickHandler()) } catch (_) { };
 try { handlers.push(new curaniHandler()) } catch (_) { };
@@ -158,3 +160,4 @@ try { handlers.push(new mcModpackHandler()) } catch (_) { };
 try { handlers.push(new azw3Handler()) } catch (_) { };
 
 export default handlers;
+    

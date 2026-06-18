@@ -9,7 +9,8 @@
       "DOM.Iterable"
     ],
     "types": [
-      "vite/client"
+      "vite/client",
+      "dom-speech-recognition"
     ],
     "skipLibCheck": true,
     /* Bundler mode */

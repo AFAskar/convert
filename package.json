@@ -45,6 +45,7 @@
     }
   },
   "devDependencies": {
+    "@types/dom-speech-recognition": "^0.0.12",
     "@types/jszip": "^3.4.0",
     "@types/less": "^3.0.8",
     "@types/opentype.js": "^1.3.9",
