@@ -60,7 +60,12 @@ class SpeechToTextHandler implements FormatHandler {
 
           audio.play();
           recognition.start(audioTrack);
-          console.log("Speech recognition started for file:", inputFile.name);
+          console.log(
+            "Speech recognition started for file:",
+            inputFile.name,
+            "at",
+            new Date().toISOString(),
+          );
         });
 
         recognition.onresult = (event) => {
@@ -78,7 +83,12 @@ class SpeechToTextHandler implements FormatHandler {
 
         recognition.onspeechend = () => {
           recognition.stop();
-          console.log("Speech recognition stopped for file:", inputFile.name);
+          console.log(
+            "Speech recognition stopped for file:",
+            inputFile.name,
+            "at",
+            new Date().toISOString(),
+          );
         };
 
         recognition.onerror = (event) => {
